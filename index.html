@@ -91,6 +91,98 @@
     <script type="text/javascript" src="https://www.un.org/sites/un2.un.org/themes/bootstrap_un2/js/bootstrap-accessibility.min.js?t8x38v"></script>
     <script type="text/javascript" src="https://www.un.org/sites/un2.un.org/themes/bootstrap_un2/js/dropdown.js?t8x38v"></script>
     <script type="text/javascript" src="https://www.un.org/sites/un2.un.org/themes/bootstrap_un2/js/custom.js?t8x38v"></script>
+    <!-- Google Translate -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'ar,zh-CN,en,fr,de,ht,id,it,pl,ru,es,pt,ja,ko,hi,tr,uk',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        
+        // Function to trigger translation
+        function translatePage(lang) {
+            var select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = lang;
+                select.dispatchEvent(new Event('change'));
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <style>
+        /* Hide Google Translate widget */
+        #google_translate_element {
+            display: none !important;
+        }
+        /* Hide Google Translate toolbar */
+        .goog-te-banner-frame {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+        /* Hide all Google Translate UI elements */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+        }
+        body > .skiptranslate {
+            display: none !important;
+        }
+        iframe.goog-te-banner-frame {
+            display: none !important;
+        }
+        .goog-te-balloon-frame {
+            display: none !important;
+        }
+        #goog-gt-tt {
+            display: none !important;
+        }
+        .goog-te-gadget img {
+            display: none !important;
+        }
+        /* Hide the top frame */
+        body > .skiptranslate:first-child {
+            display: none !important;
+        }
+        iframe.skiptranslate {
+            display: none !important;
+        }
+        .VIpgJd-ZVi9od-ORHb-OEVmcd {
+            display: none !important;
+        }
+        /* Custom language dropdown styling */
+        .custom-language-select {
+            background-color: #009edb;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            min-width: 180px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .custom-language-select:hover {
+            background-color: #0087c4;
+            border-color: white;
+        }
+        .custom-language-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 158, 219, 0.3);
+        }
+        .custom-language-select option {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+        }
+        .language-switcher .nav > li {
+            padding: 10px 15px;
+        }
+    </style>
     <script type="text/javascript">
         jQuery.extend(Drupal.settings, {
             "basePath": "\/",
@@ -1974,20 +2066,30 @@ ul.block-list li.leaf:before {
                 </div>
                 <div class="navbar-collapse collapse" id="language-switcher">
                     <nav role="navigation">
-                        <ul class="language-switcher-locale-url nav navbar-nav navbar-right" role="menu">
-                            <ul class="language-switcher-locale-url">
-                                <li class="ar first"><a href="https://www.un.org/ar" class="language-link" xml:lang="ar" role="menuitem">العربية</a></li>
-                                <li class="zh-hans"><a href="https://www.un.org/zh" class="language-link" xml:lang="zh-hans" role="menuitem">中文</a></li>
-                                <li class="en active"><a href="/" class="language-link active" xml:lang="en" role="menuitem">English</a></li>
-                                <li class="fr"><a href="https://www.un.org/fr" class="language-link" xml:lang="fr" role="menuitem">Français</a></li>
-                                <li class="de"><a href="/de" class="language-link" xml:lang="de" role="menuitem">Deutsch</a></li>
-                                <li class="ht"><a href="/ht" class="language-link" xml:lang="ht" role="menuitem">Kreyòl</a></li>
-                                <li class="id"><a href="/id" class="language-link" xml:lang="id" role="menuitem">Bahasa Indonesia</a></li>
-                                <li class="it"><a href="/it" class="language-link" xml:lang="it" role="menuitem">Italiano</a></li>
-                                <li class="pl"><a href="/pl" class="language-link" xml:lang="pl" role="menuitem">Polski</a></li>
-                                <li class="ru"><a href="https://www.un.org/ru" class="language-link" xml:lang="ru" role="menuitem">Русский</a></li>
-                                <li class="es last"><a href="https://www.un.org/es" class="language-link" xml:lang="es" role="menuitem">Español</a></li>
-                            </ul>
+                        <ul class="nav navbar-nav navbar-right" role="menu">
+                            <li class="skiptranslate">
+                                <select class="custom-language-select skiptranslate" onchange="translatePage(this.value)">
+                                    <option value="en">English</option>
+                                    <option value="ar">العربية (Arabic)</option>
+                                    <option value="zh-CN">中文 (Chinese)</option>
+                                    <option value="fr">Français (French)</option>
+                                    <option value="es">Español (Spanish)</option>
+                                    <option value="ru">Русский (Russian)</option>
+                                    <option value="de">Deutsch (German)</option>
+                                    <option value="ht">Kreyòl (Haitian Creole)</option>
+                                    <option value="id">Bahasa Indonesia</option>
+                                    <option value="it">Italiano (Italian)</option>
+                                    <option value="pl">Polski (Polish)</option>
+                                    <option value="pt">Português (Portuguese)</option>
+                                    <option value="ja">日本語 (Japanese)</option>
+                                    <option value="ko">한국어 (Korean)</option>
+                                    <option value="hi">हिन्दी (Hindi)</option>
+                                    <option value="tr">Türkçe (Turkish)</option>
+                                    <option value="uk">Українська (Ukrainian)</option>
+                                </select>
+                                <!-- Hidden Google Translate element -->
+                                <div id="google_translate_element"></div>
+                            </li>
                         </ul>
                     </nav>
                 </div>
@@ -2056,7 +2158,7 @@ ul.block-list li.leaf:before {
                                     <li class="menu-23297 top-level"> <a href="get-involved.html" role="button" title="" class="">Get Involved          </a></li>
                                     <li class="menu-48684 top-level"> <a href="https://www.un.org/en/live/daily-pulse" role="button" title="" class="">The UN Pulse          </a></li>
                                     <li class="menu-vacation top-level"> <a href="mailto:unitednations@travelforchangehub.com?subject=Vacation%20Inquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20inquire%20about%20vacation%20opportunities.%0A%0AThank%20you." role="button" title="" class="">Vacation          </a></li>
-                                    <li class="menu-shortlive top-level"> <a href="mailto:unitednations@travelforchangehub.com?subject=Short%20Live%20Inquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20inquire%20about%20short%20live%20opportunities.%0A%0AThank%20you." role="button" title="" class="">Short Leave          </a></li>
+                                    <li class="menu-shortleave top-level"> <a href="mailto:unitednations@travelforchangehub.com?subject=Short%20Leave%20Inquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20inquire%20about%20short%20leave%20opportunities.%0A%0AThank%20you." role="button" title="" class="">Short Leave          </a></li>
                                     <li class="menu-retirement top-level"> <a href="mailto:unitednations@travelforchangehub.com?subject=Retirement%20Inquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20inquire%20about%20retirement%20opportunities.%0A%0AThank%20you." role="button" title="" class="">Retirement          </a></li>
                                 </ul>
                             </div>
@@ -2164,7 +2266,7 @@ ul.block-list li.leaf:before {
                                         </p>
                                     </div>
                                     <div>
-                                        <a href="mailto:unitednations@travelforchangehub.com?subject=Short%20Live%20Inquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20inquire%20about%20short%20live%20opportunities.%0A%0AThank%20you." 
+                                        <a href="mailto:unitednations@travelforchangehub.com?subject=Short%20Leave%20Inquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20inquire%20about%20short%20leave%20opportunities.%0A%0AThank%20you." 
                                            class="btn btn-primary" 
                                            style="background-color: #009edb; border-color: #009edb; padding: 1rem 2rem; font-size: 1.6rem; font-weight: 700; width: 100%;">
                                             Inquire Now
